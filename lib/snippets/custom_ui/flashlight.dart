@@ -14,33 +14,26 @@ class _ScannerWithFlashlightState extends State<ScannerWithFlashlight> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        BarcodeScannerCamera(
-          configuration: BarcodeCameraConfiguration(
-            scannerConfiguration: BarcodeClassicScannerConfiguration(),
-            flashEnabled: flashEnabled,
-          ),
-          onCameraPreviewStarted: (isFlashAvailable) {
-            setState(() => flashAvailable = isFlashAvailable);
-          },
-          barcodeListener: (barcodeItems) async {
-            // Handle barcode scanning results
-            debugPrint(barcodeItems.toString());
-          },
+    return Scaffold(
+      body: BarcodeScannerCamera(
+        configuration: BarcodeCameraConfiguration(
+          scannerConfiguration: BarcodeClassicScannerConfiguration(),
+          flashEnabled: flashEnabled,
         ),
-        if (flashAvailable)
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.all(48),
-              child: ElevatedButton(
-                onPressed: () => setState(() => flashEnabled = !flashEnabled),
-                child: Text(flashEnabled ? 'Flash off' : 'Flash on'),
-              ),
-            ),
-          ),
-      ],
+        onCameraPreviewStarted: (isFlashAvailable) {
+          setState(() => flashAvailable = isFlashAvailable);
+        },
+        barcodeListener: (barcodeItems) async {
+          // Handle barcode scanning results
+          debugPrint(barcodeItems.toString());
+        },
+      ),
+      floatingActionButton: flashAvailable
+          ? FloatingActionButton(
+              onPressed: () => setState(() => flashEnabled = !flashEnabled),
+              child: const Icon(Icons.flashlight_on),
+            )
+          : null,
     );
   }
 }

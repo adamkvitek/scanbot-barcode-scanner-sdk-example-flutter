@@ -15,38 +15,29 @@ class _ViewfinderForBarcodeTypeState extends State<ViewfinderForBarcodeType> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        BarcodeScannerCamera(
-          // A new configuration object sends the new shape to the camera
-          configuration: BarcodeCameraConfiguration(
-            scannerConfiguration: BarcodeClassicScannerConfiguration(),
-            finder: FinderConfiguration(
-              decoration: BoxDecoration(
-                border: Border.all(width: 2, color: Colors.white),
-              ),
-              // Wide and flat for 1D barcodes, square for 2D codes
-              finderAspectRatio: scansTwoD
-                  ? AspectRatio(width: 1, height: 1)
-                  : AspectRatio(width: 3, height: 1),
+    return Scaffold(
+      body: BarcodeScannerCamera(
+        configuration: BarcodeCameraConfiguration(
+          scannerConfiguration: BarcodeClassicScannerConfiguration(),
+          finder: FinderConfiguration(
+            decoration: BoxDecoration(
+              border: Border.all(width: 2, color: Colors.white),
             ),
-          ),
-          barcodeListener: (barcodeItems) async {
-            // Handle barcode scanning results
-            debugPrint(barcodeItems.toString());
-          },
-        ),
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: Padding(
-            padding: const EdgeInsets.all(48),
-            child: ElevatedButton(
-              onPressed: () => setState(() => scansTwoD = !scansTwoD),
-              child: Text(scansTwoD ? 'Scan 1D barcodes' : 'Scan 2D codes'),
-            ),
+            // Wide and flat for 1D barcodes, square for 2D codes
+            finderAspectRatio: scansTwoD
+                ? AspectRatio(width: 1, height: 1)
+                : AspectRatio(width: 3, height: 1),
           ),
         ),
-      ],
+        barcodeListener: (barcodeItems) async {
+          // Handle barcode scanning results
+          debugPrint(barcodeItems.toString());
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => setState(() => scansTwoD = !scansTwoD),
+        child: const Icon(Icons.qr_code),
+      ),
     );
   }
 }

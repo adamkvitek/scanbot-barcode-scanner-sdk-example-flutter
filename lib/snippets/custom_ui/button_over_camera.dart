@@ -21,12 +21,9 @@ class ScannerWithCloseButton extends StatelessWidget {
         SafeArea(
           child: Align(
             alignment: Alignment.topRight,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: ElevatedButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('Close'),
-              ),
+            child: ElevatedButton(
+              onPressed: () => Navigator.of(context).maybePop(),
+              child: const Text('Close'),
             ),
           ),
         ),

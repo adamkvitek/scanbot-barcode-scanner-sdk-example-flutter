@@ -14,34 +14,25 @@ class _ScannerWithCameraSwitchState extends State<ScannerWithCameraSwitch> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        BarcodeScannerCamera(
-          configuration: BarcodeCameraConfiguration(
-            scannerConfiguration: BarcodeClassicScannerConfiguration(),
-            // Another camera module switches the camera
-            cameraModule: cameraModule,
-          ),
-          barcodeListener: (barcodeItems) async {
-            // Handle barcode scanning results
-            debugPrint(barcodeItems.toString());
-          },
+    return Scaffold(
+      body: BarcodeScannerCamera(
+        configuration: BarcodeCameraConfiguration(
+          scannerConfiguration: BarcodeClassicScannerConfiguration(),
+          cameraModule: cameraModule,
         ),
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: Padding(
-            padding: const EdgeInsets.all(48),
-            child: ElevatedButton(
-              onPressed: () => setState(() {
-                cameraModule = cameraModule == CameraModule.BACK
-                    ? CameraModule.FRONT
-                    : CameraModule.BACK;
-              }),
-              child: const Text('Switch camera'),
-            ),
-          ),
-        ),
-      ],
+        barcodeListener: (barcodeItems) async {
+          // Handle barcode scanning results
+          debugPrint(barcodeItems.toString());
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => setState(() {
+          cameraModule = cameraModule == CameraModule.BACK
+              ? CameraModule.FRONT
+              : CameraModule.BACK;
+        }),
+        child: const Icon(Icons.cameraswitch),
+      ),
     );
   }
 }
